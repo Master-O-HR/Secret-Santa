@@ -193,6 +193,10 @@ summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weig
 #list .acts{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 #list .acts button,#list .acts .btn{min-height:40px;font-size:14px;padding:0 12px}
 #list .ok{background:rgba(255,217,90,.18);border-color:var(--moon)}
+.pl{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:6px}
+.pl li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:rgba(3,8,24,.45)}
+.pl .to{color:var(--moon);font-weight:600}
+.pl .hd{background:none;padding:0 12px;font-size:13px;color:var(--mute)}
 .empty{color:var(--mute);text-align:center;padding:40px 10px}
 @media(max-width:860px){.hero,.grid{grid-template-columns:minmax(0,1fr)}.hero .stage{order:-1}}
 </style>
@@ -200,7 +204,7 @@ summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weig
   <section class="hero">
     <div>
       <h1>Secret Santa <span>2026</span></h1>
-      <p>Add everyone's name and draw. Each person gets a private link that only shows who they're gifting. Nobody else, not even you, sees the pairs.</p>
+      <p>Add everyone's name and draw. Each person gets a private link that only shows who they're gifting. The full list stays hidden unless you choose to open it.</p>
       <ol class="steps"><li><b>1</b>Add names</li><li><b>2</b>Draw</li><li><b>3</b>Email each link</li></ol>
     </div>
     <div class="stage"><div class="moon"></div><div class="fly"><svg viewBox="0 24 560 206" aria-hidden="true"><use href="#art"/></svg></div></div>
@@ -237,6 +241,11 @@ summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weig
         <div id="confirm" hidden><p>Redraw everyone? Links you've already sent will no longer match the new draw.</p><div class="row1" style="margin:0"><button class="pri" id="yes">Yes, redraw</button><button id="no">Cancel</button></div></div>
         <div class="row1" style="margin:0 0 14px"><button id="copyAll">Copy all for Excel</button><button id="redraw">Redraw</button></div>
         <ul id="list"></ul>
+        <details id="pairs"><summary>Show who's whose Secret Santa</summary>
+          <p class="hint">For the organizer only. Open this when nobody else can see your screen.</p>
+          <ul class="pl" id="pl"></ul>
+          <p class="row1" style="margin:0 0 12px"><button id="copyPairs">Copy pairs for Excel</button></p>
+        </details>
       </div>
       <p class="empty" id="empty">Links appear here after the draw. Each comes with a ready-to-send email.</p>
     </section>
@@ -345,7 +354,7 @@ function draw(){
   const to={};order.forEach((idx,k)=>{to[idx]=list[order[(k+1)%order.length]].name});
   const note=$('note').value.trim();
   st.draw=list.map((p,i)=>({name:p.name,email:p.email,code:enc([p.name,to[i],note]),sent:false}));
-  st.drawNote=note;save();$('confirm').hidden=true;render();syncHints();
+  st.drawNote=note;save();$('pairs').open=false;$('pl').innerHTML='';$('confirm').hidden=true;render();syncHints();
   $('out').scrollIntoView({behavior:'smooth',block:'start'});
 }
 $('draw').addEventListener('click',()=>{if(st.draw){$('confirm').hidden=false;$('confirm').scrollIntoView({behavior:'smooth',block:'center'})}else draw()});
@@ -382,6 +391,9 @@ $('list').addEventListener('click',e=>{
 $('list').addEventListener('change',e=>{const c=e.target;if(c.dataset.i==null)return;st.draw[+c.dataset.i].sent=c.checked;save();render()});
 $('copyAll').addEventListener('click',e=>copy('Name\tEmail\tLink\n'+st.draw.map(p=>[p.name,p.email,link(p)].join('\t')).join('\n'),e.currentTarget));
 
+const pairs=()=>(st.draw||[]).map(p=>[p.name,(dec(p.code)||[0,'?'])[1]]);
+$('pairs').addEventListener('toggle',()=>{$('pl').innerHTML=$('pairs').open?'<li class="hd"><span>Secret Santa</span><span></span><span>Gives a gift to</span></li>'+pairs().map(([g,r])=>`<li><b>${esc(g)}</b><span aria-hidden="true">→</span><span class="to">${esc(r)}</span></li>`).join(''):''});
+$('copyPairs').addEventListener('click',e=>copy('Secret Santa\tGives a gift to\n'+pairs().map(a=>a.join('\t')).join('\n'),e.currentTarget));
 function showOrg(){document.body.className='org';$('reveal').hidden=true;$('org').hidden=false;$('back').hidden=true;render();syncHints()}
 function route(){const h=location.hash.slice(1);if(h)showReveal(dec(h));else showOrg()}
 window.addEventListener('hashchange',route);
