@@ -218,7 +218,7 @@ summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weig
       <input type="text" id="note" placeholder="Budget ₹1,000 · Gift exchange on 24 Dec">
       <label class="f" for="base">Reveal page link</label>
       <input type="url" id="base" spellcheck="false">
-      <p class="hint">This page's claude.ai link. Each person's link is this address plus their private code.</p>
+      <p class="hint">This page's web address, filled in automatically once the page is online. Each person's link is this address plus their private code.</p>
       <details><summary>Email message</summary>
         <label class="f" for="subj">Subject</label><input type="text" id="subj">
         <label class="f" for="tpl">Message <small>use {name}, {link} and {note}</small></label>
@@ -233,7 +233,7 @@ summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weig
       <div class="bar"><h2>Send the links</h2><span class="count" id="count"></span></div>
       <div id="res" hidden>
         <div class="prog"><i id="progI"></i></div>
-        <div class="note">Before sending: open this page on claude.ai, choose Share, and allow anyone with the link to view it. Otherwise colleagues will see an access screen.</div>
+        <div class="note">Before sending: open one link in a private browser window to check it shows the reveal page.</div>
         <div id="confirm" hidden><p>Redraw everyone? Links you've already sent will no longer match the new draw.</p><div class="row1" style="margin:0"><button class="pri" id="yes">Yes, redraw</button><button id="no">Cancel</button></div></div>
         <div class="row1" style="margin:0 0 14px"><button id="copyAll">Copy all for Excel</button><button id="redraw">Redraw</button></div>
         <ul id="list"></ul>
@@ -245,7 +245,7 @@ summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weig
 
 <script>
 {
-const BASE_DEFAULT='https://claude.ai/artifact/DpxBLbdwtc7iQ6vX6uUukm';
+const BASE_DEFAULT=/^https?:$/.test(location.protocol)?location.href.split('#')[0]:'';
 const KEY='mo-secret-santa-v1';
 const SAMPLE='Aarav Mehta, aarav@example.com\nPriya Sharma, priya@example.com\nRahul Verma, rahul@example.com\nAnanya Iyer, ananya@example.com\nKabir Singh, kabir@example.com\nMeera Nair, meera@example.com';
 const SUBJ='Your Secret Santa assignment is here';
