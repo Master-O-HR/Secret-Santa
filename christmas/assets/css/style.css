@@ -1,5 +1,9 @@
 @font-face{font-family:Montserrat;src:url(../fonts/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Icons;src:url(../fonts/icons.woff2) format("woff2");font-display:block}
+@font-face{font-family:Kalam;src:url(../fonts/kalam-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Kalam;src:url(../fonts/kalam-ext-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+@font-face{font-family:Kalam;src:url(../fonts/kalam-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Kalam;src:url(../fonts/kalam-ext-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
 :root{--green:#0b2a1e;--green2:#144231;--gold:#d9b06a;--champ:#ecd6a8;--ivory:#fbf4e6;--red:#8e2a2a;--or:#f4511e;--ink:#14261e;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:var(--green)}
@@ -37,10 +41,10 @@ h1 span+span{font-weight:500}
 .card{position:relative;width:min(600px,100%);background:#fffaf0;color:var(--ink);border-radius:10px;padding:clamp(30px,4.6vh,46px) clamp(32px,5vw,56px);text-align:left;box-shadow:0 40px 90px -20px rgba(3,16,10,.75),0 0 90px rgba(255,190,100,.32)}
 .card::before{content:"";position:absolute;inset:11px;border:1.5px solid var(--gold);border-radius:5px;pointer-events:none}
 .card-logo{width:132px;height:auto;margin:0 0 clamp(16px,3vh,28px)}
-.card p{font-size:clamp(15.5px,2.05vh,18px);line-height:1.52;font-weight:500;text-wrap:pretty}.card p+p{margin-top:clamp(9px,1.6vh,15px)}
-.card .dear{font-weight:800;font-size:clamp(21px,3vh,27px);color:#174a36;letter-spacing:-.01em}
+.card p{font-family:Kalam,"Segoe Print","Bradley Hand",cursive;font-size:clamp(18.5px,2.6vh,22px);line-height:1.42;font-weight:400;color:#1f3b63;text-wrap:pretty}.nb{white-space:nowrap}.card p+p{margin-top:clamp(9px,1.6vh,15px)}
+.card .dear{font-weight:700;font-size:clamp(25px,3.7vh,32px);line-height:1.2;color:#174a36}
 .card .big{font-weight:800;font-size:clamp(21px,3.2vh,29px);line-height:1.2;letter-spacing:-.018em;color:#174a36;margin-block:clamp(14px,2.5vh,24px)!important}
-.card .go{margin-top:clamp(16px,2.8vh,26px)!important}
+.card .go{margin-top:clamp(16px,2.8vh,26px)!important;font-family:Montserrat,system-ui,sans-serif}
 
 /* film */
 #film{z-index:10;--barh:74px}
@@ -134,5 +138,5 @@ h1 span+span{font-weight:500}
   #end h2{font-size:clamp(34px,9.8vw,60px)}.wish{margin-top:12px}
   [data-stage=end] .veil{background:linear-gradient(transparent 38%,rgba(7,30,21,.9) 62%,#071e15)}
 }
-@media (max-height:520px) and (min-aspect-ratio:1/1){.card{width:min(700px,100%);padding:20px 40px}.card-logo{display:none}.card p{font-size:14px;line-height:1.36}.card p+p{margin-top:6px}.card .dear{font-size:19px}.card .big{font-size:20px;margin-block:9px!important}.card .go{margin-top:9px!important}#letter{padding:56px 20px 10px}#gift{padding:56px 24px 16px}h1 span{display:inline}h1{font-size:22px}.for{margin-bottom:4px}.cta{min-height:48px;font-size:16px}.top{padding-top:10px}.logo{width:104px}.round{width:42px;height:42px}#film{--barh:54px}.shot{padding-top:52px;padding-bottom:42px}.seek{height:40px}.end-logo{margin-top:14px}.again{margin-top:12px}#end{padding-block:20px}}
+@media (max-height:520px) and (min-aspect-ratio:1/1){.card{width:min(700px,100%);padding:20px 40px}.card-logo{display:none}.card p{font-size:16.5px;line-height:1.28}.card p+p{margin-top:6px}.card .dear{font-size:21px}.card .big{font-size:20px;margin-block:9px!important}.card .go{margin-top:9px!important}#letter{padding:56px 20px 10px}#gift{padding:56px 24px 16px}h1 span{display:inline}h1{font-size:22px}.for{margin-bottom:4px}.cta{min-height:48px;font-size:16px}.top{padding-top:10px}.logo{width:104px}.round{width:42px;height:42px}#film{--barh:54px}.shot{padding-top:52px;padding-bottom:42px}.seek{height:40px}.end-logo{margin-top:14px}.again{margin-top:12px}#end{padding-block:20px}}
 @media (prefers-reduced-motion:reduce){.cta,.rail *,.rail li{transition:none!important}}
