@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://master-o-hr.github.io/Secret-Santa/christmas/assets/img/share.jpg">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=2">
+<link rel="stylesheet" href="assets/css/style.css?v=3">
 </head>
 <body data-stage="gift" data-tone="dark">
 
@@ -43,7 +43,6 @@
     <p class="ln">This year, you’ve invested in recalibrating your frontline experience.</p>
     <p class="ln">But the opportunity to become better never stops.</p>
     <p class="ln">This Christmas, we’re bringing you a little glimpse of what’s next in learning.</p>
-    <p class="ln big">Video-based learning just got interesting.</p>
     <p class="ln">Discover what’s coming next from Master-O.</p>
     <p class="ln go"><button class="cta" id="know">KNOW MORE <span aria-hidden="true">→</span></button></p>
   </article>
@@ -52,7 +51,7 @@
 <!-- 3. The film -->
 <section id="film" class="view" hidden aria-label="Product film: video-based interaction">
  <div class="stage" id="stage">
-  <i class="bg bg-green"></i><i class="bg bg-wine"></i><i class="bg bg-ivory2"></i><i class="bg bg-green3"></i>
+  <i class="bg bg-green"></i><i class="bg bg-wine"></i><i class="bg bg-ivory2"></i><i class="bg bg-red"></i><i class="bg bg-green3"></i>
   <canvas id="flakes" aria-hidden="true"></canvas>
 
   <!-- opening title -->
@@ -63,15 +62,14 @@
 
   <!-- video-based interaction -->
   <div class="shot duo s5"><i class="dim" id="dim"></i>
-    <h2 class="hero-t"><span class="ha"><small id="h0">Master-O’s new</small><b id="h1">Video-Based</b></span><span class="hb"><b id="h2">Interaction</b></span></h2>
-    <div class="left"><ol class="rail" id="railB">
+    <div class="left"><h2 class="hero-t"><small id="h0">Master-O’s new</small><b id="h1">Video-Based</b><b id="h2">Interaction</b></h2><ol class="rail" id="railB">
       <li><b>The scene plays</b><span>A real customer moment, up close</span></li>
       <li><b>It freezes</b><span>At the make-or-break moment</span></li>
       <li><b>Your rep speaks</b><span>Out loud, into the microphone</span></li>
       <li><b>The right answer moves it on</b><span>Miss it, and they try again</span></li>
     </ol></div>
     <div class="fit"><div class="pw" id="pwB"><div class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="phone" id="phoneB"><div class="screen v">
-      <div class="vid"><video id="clip" muted playsinline preload="auto" poster="assets/img/showroom.jpg" src="assets/video/showroom.mp4?v=2"></video><i class="shade2" id="shade2"></i><i class="scan" id="scan"></i>
+      <div class="vid"><video id="clip" muted playsinline preload="auto" poster="assets/img/showroom.jpg" src="assets/video/showroom.mp4?v=3"></video><i class="shade2" id="shade2"></i>
         <div class="trk"><i id="trkB"></i><span id="mk1" style="left:42%"><span class="ms f">mic</span></span><span style="left:82%"><span class="ms f">mic</span></span></div>
         <span class="prm" id="prm">Listen closely</span>
         <span class="frz" id="frz"><i></i><i></i></span>
@@ -98,6 +96,16 @@
     <ul class="vals"><li><span class="ms f">bolt</span>Situational judgement, in real time</li><li><span class="ms f">record_voice_over</span>Stronger verbal articulation</li><li><span class="ms f">task_alt</span>Learning applied, not just consumed</li></ul>
   </div>
 
+  <!-- one more surprise -->
+  <div class="shot sup">
+    <div class="su1" id="su1"><img id="suG" src="assets/img/gift-cut.webp" alt="" width="643" height="717"><h2><span id="suW">Wait…</span><span id="suS">there’s one more surprise!</span></h2></div>
+    <div class="su2">
+      <div class="sut"><p id="suA">Tell us a topic you’d love your frontline to learn, practise and master.</p><p id="suB">Team <span>Master-O</span> will create one <span>Video-Based</span> Interaction, <b id="suF" style="white-space:nowrap">absolutely free</b>, for you!</p></div>
+      <div class="suv"><div class="suph" id="suP"><img src="assets/img/ui-interaction.webp" alt="" width="414" height="848"><img class="bw" id="suBw" src="assets/img/bow-cut.webp" alt="" width="460" height="311"></div>
+        <div class="suc" id="suC"><small>Your topic</small><p><span id="suT"></span><i></i></p></div></div>
+    </div>
+  </div>
+
   <!-- coming next -->
   <div class="shot s7">
     <div class="fan"><img id="fn1" src="assets/img/ui-situation.webp" alt="" width="414" height="848"><img id="fn3" src="assets/img/ui-speaking.webp" alt="" width="414" height="848"><img id="fn2" src="assets/img/ui-perfect.webp" alt="" width="414" height="848"></div>
@@ -109,7 +117,7 @@
 
  <div class="bar" id="bar">
   <button class="round" id="pp" aria-label="Pause"><span class="ms f">pause</span></button>
-  <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Film position" aria-valuemin="0" aria-valuemax="54" aria-valuenow="0"><i class="tr"><i id="fill"></i></i></div>
+  <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Film position" aria-valuemin="0" aria-valuemax="69" aria-valuenow="0"><i class="tr"><i id="fill"></i></i></div>
   <button class="round" id="ccb" aria-pressed="true" aria-label="Captions"><span class="ms f">closed_caption</span></button>
   <button class="skip" id="skip">Skip <span class="ms f">skip_next</span></button>
  </div>
@@ -127,6 +135,6 @@
 
 <div class="flash" aria-hidden="true"></div>
 <noscript><p class="nojs">Merry Christmas from Team Master-O! Please turn on JavaScript to unwrap your gift.</p></noscript>
-<script src="assets/js/app.js?v=2" defer></script>
+<script src="assets/js/app.js?v=3" defer></script>
 </body>
 </html>
