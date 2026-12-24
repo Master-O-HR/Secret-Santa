@@ -14,8 +14,8 @@
 <meta property="og:image" content="https://master-o-hr.github.io/Secret-Santa/christmas/assets/img/share.jpg">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/kalam-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="preload" href="assets/fonts/satisfy.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 <body data-stage="gift" data-tone="dark">
 
@@ -25,7 +25,7 @@
 
 <header class="top">
   <span class="logo"><img class="w" src="assets/img/master-o-white.png" alt="Master-O" width="640" height="167"><img class="c" src="assets/img/master-o-colour.png" alt="" width="760" height="201"></span>
-  <button class="round" id="sound" aria-pressed="true" aria-label="Sound on"><span class="ms f">volume_up</span></button>
+  <button class="round" id="sound" aria-pressed="true" aria-label="Sound on"><span class="ms f">volume_up</span><b>Tap for music</b></button>
 </header>
 
 <!-- 1. The gift -->
@@ -34,7 +34,8 @@
     <p class="for" id="forLine">A little something from Master-O</p>
     <h1><span>Your Secret Santa has arrived.</span> <span>Ready to unwrap your surprise?</span></h1>
   </div>
-  <button class="cta" id="unwrap">UNWRAP YOUR GIFT <span aria-hidden="true">🎁</span></button>
+  <div class="count" id="count" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><circle id="ring" cx="60" cy="60" r="54"/></svg><span id="num">3</span></div>
+  <p class="sr" role="status" id="say"></p>
 </main>
 
 <!-- 2. The message -->
@@ -44,9 +45,7 @@
     <p class="ln dear" id="dear">Dear friend of <span class="nb">Master-O</span>,</p>
     <p class="ln">This year, you’ve invested in recalibrating your frontline experience.</p>
     <p class="ln">But the opportunity to become better never stops.</p>
-    <p class="ln">This Christmas, we’re bringing you a little glimpse of what’s next in learning.</p>
-    <p class="ln">Discover what’s coming next from <span class="nb">Master-O</span>.</p>
-    <p class="ln go"><button class="cta" id="know">KNOW MORE <span aria-hidden="true">→</span></button></p>
+    <p class="ln go"><button class="cta" id="know">Reveal my gift <span aria-hidden="true">→</span></button></p>
   </article>
 </section>
 
@@ -137,6 +136,6 @@
 
 <div class="flash" aria-hidden="true"></div>
 <noscript><p class="nojs">Merry Christmas from Team Master-O! Please turn on JavaScript to unwrap your gift.</p></noscript>
-<script src="assets/js/app.js?v=5" defer></script>
+<script src="assets/js/app.js?v=6" defer></script>
 </body>
 </html>
