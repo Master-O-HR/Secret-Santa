@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A gift for you from Master-O</title>
+<meta name="description" content="Your Secret Santa has arrived. Unwrap a little Christmas surprise from Team Master-O.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b2a1e">
+<meta property="og:title" content="Your Secret Santa has arrived">
+<meta property="og:description" content="A little Christmas surprise from Team Master-O.">
+<meta property="og:image" content="https://master-o-hr.github.io/Secret-Santa/christmas/assets/img/share.jpg">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-stage="gift" data-tone="dark">
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="still" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"></div>
+
+<header class="top">
+  <span class="logo"><img class="w" src="assets/img/master-o-white.png" alt="Master-O" width="640" height="167"><img class="c" src="assets/img/master-o-colour.png" alt="" width="760" height="201"></span>
+  <button class="round" id="sound" aria-pressed="true" aria-label="Sound on"><span class="ms f">volume_up</span></button>
+</header>
+
+<!-- 1. The gift -->
+<main id="gift" class="view">
+  <div class="gift-head">
+    <p class="for" id="forLine">A little something from Master-O</p>
+    <h1><span>Your Secret Santa has arrived.</span> <span>Ready to unwrap your surprise?</span></h1>
+  </div>
+  <button class="cta" id="unwrap">UNWRAP YOUR GIFT <span aria-hidden="true">🎁</span></button>
+</main>
+
+<!-- 2. The message -->
+<section id="letter" class="view" hidden aria-label="Your message">
+  <article class="card" tabindex="-1">
+    <img class="card-logo" src="assets/img/master-o-colour.png" alt="Master-O" width="760" height="201">
+    <p class="ln dear" id="dear">Dear friend of Master-O,</p>
+    <p class="ln">This year, you’ve invested in recalibrating your frontline experience.</p>
+    <p class="ln">But the opportunity to become better never stops.</p>
+    <p class="ln">This Christmas, we’re bringing you a little glimpse of what’s next in learning.</p>
+    <p class="ln big">Video-based learning just got interesting.</p>
+    <p class="ln">Discover what’s coming next from Master-O.</p>
+    <p class="ln go"><button class="cta" id="know">KNOW MORE <span aria-hidden="true">→</span></button></p>
+  </article>
+</section>
+
+<!-- 3. The film -->
+<section id="film" class="view" hidden aria-label="Product film: the AI Coach and video-based interaction">
+ <div class="stage" id="stage">
+  <i class="bg bg-green"></i><i class="bg bg-ivory"></i><i class="bg bg-green2"></i><i class="bg bg-wine"></i><i class="bg bg-ivory2"></i><i class="bg bg-green3"></i>
+  <canvas id="flakes" aria-hidden="true"></canvas>
+
+  <!-- until now -->
+  <div class="shot s1">
+    <h2 class="t-xl">Roleplay, until now</h2>
+    <div class="was">
+      <figure class="was-a"><div class="paper"><span class="who"><span class="ms f">graphic_eq</span>Narrator</span><p id="narr">You are about to meet Ramesh. He runs a busy store, his shelves are full, and he has little time to talk.</p></div><figcaption>A narrator sets the scene</figcaption></figure>
+      <div class="gap"><i></i><b>Little time to prepare</b><i></i></div>
+      <figure class="was-b"><div class="call"><img src="assets/img/retailer.jpg" alt=""><span class="rec"><i></i>Live</span><p>What is different, and why should I give it space?</p></div><figcaption>Straight into the conversation</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- meet the coach -->
+  <div class="shot s2">
+    <div class="orb"><i></i><i></i><i></i><img src="assets/img/coach.jpg" alt=""></div>
+    <div class="s2-t"><p class="t-sm">Someone to prepare with</p><h2 class="t-xl">Meet the AI Coach</h2></div>
+  </div>
+
+  <!-- coach demo -->
+  <div class="shot duo s3">
+    <ol class="rail" id="railA">
+      <li><b>Understand the scenario</b><span>The situation, the customer and the goal</span></li>
+      <li><b>Learn how to approach it</b><span>How to open, handle an objection and close</span></li>
+      <li><b>Ask before you act</b><span>Any question, any doubt, before it begins</span></li>
+      <li><b>Get an in-depth analysis</b><span>Every response reviewed after the roleplay</span></li>
+      <li><b>Receive actionable feedback</b><span>A score, strengths and what to improve next</span></li>
+    </ol>
+    <div class="fit"><div class="pw"><div class="phone" id="phoneA"><div class="screen">
+      <!-- briefing -->
+      <div class="scr" id="pBrief">
+        <div class="hd"><span class="bk"><span class="ms">arrow_back</span></span><b>New Launch · Retailer Conversation</b></div>
+        <div class="roll">
+        <div class="hero"><img src="assets/img/retailer.jpg" alt=""><div><b>Ramesh</b><span>Kirana store owner</span></div></div>
+        <div class="crd speak"><div class="row"><img class="av ring" src="assets/img/coach.jpg" alt=""><b>Coach Meera</b><span class="wv"><i></i><i></i><i></i><i></i><i></i></span><span class="pz"><span class="ms f">pause</span></span></div><p class="kar" id="kBrief">Ramesh thinks in margin and rotation. Show him what he earns per case and how fast it sells.</p></div>
+        <div class="crd"><p>Ramesh has little shelf space and old stock that isn’t moving. Get an opening order for the new pack and a counter display.</p><div class="obj" id="obj"><small>Objective</small><b>Opening order of two cases plus a counter display</b></div></div>
+        </div>
+        <div class="ft"><span class="bt" id="btLearn">Learn with Coach</span></div>
+      </div>
+      <!-- teaching -->
+      <div class="scr" id="pTeach">
+        <div class="hd"><span class="bk"><span class="ms">arrow_back</span></span><b>Coach session</b><span class="bk r"><span class="ms f">skip_next</span></span></div>
+        <div class="tabs" id="tabs"><i id="tabInd"></i><span>Margin first</span><span>Shelf objection</span><span>Your close</span></div>
+        <div class="tutor"><img src="assets/img/coach.jpg" alt=""><span class="sp">1x</span><div class="capn"><p class="kar" id="kT1">Open with what he earns. The margin per case, and how quickly the pack moves.</p><p class="kar" id="kT2">Agree there is no space. Then offer to swap his slowest item for the new pack.</p><p class="kar" id="kT3">Ask for an easy start. Two cases and a counter display. Make the yes feel small.</p></div></div>
+        <div class="ft two"><img class="av" src="assets/img/coach.jpg" alt=""><span class="bt">Watch the demo</span></div>
+      </div>
+      <!-- asking -->
+      <div class="scr" id="pAsk">
+        <div class="hd"><span class="bk"><span class="ms">arrow_back</span></span><b>Ask Meera</b></div>
+        <div class="chat"><div class="m l"><img class="av" src="assets/img/coach.jpg" alt=""><p>Ask me anything about Ramesh.</p></div>
+          <div class="sugs" id="sugs"><span>What if he has old stock?</span><span>How do I open the call?</span><span id="sugPick">What if he has no shelf space?</span><span>He wants credit. What now?</span></div>
+          <div class="m u" id="askQ"><p>What if he has no shelf space?</p></div>
+          <div class="m l" id="askA"><img class="av ring" src="assets/img/coach.jpg" alt=""><div class="bub"><p class="kar" id="kAsk">Offer to swap his slowest item for two weeks and compare sales. It costs him nothing to try.</p><div class="say" id="trySay"><small>Try saying</small><b>“Let’s swap your slowest item and compare sales.”</b></div></div></div>
+        </div>
+        <div class="tap" id="tap"><small>Tap to speak</small><span class="mic"><span class="ms f">mic</span></span></div>
+        <div class="ft"><span class="bt" id="btStart">Start roleplay</span></div>
+      </div>
+      <!-- live -->
+      <div class="scr dark" id="pLive">
+        <div class="half cust"><img src="assets/img/retailer.jpg" alt=""><span class="chip"><span class="ms f">favorite</span>× 5</span><span class="chip r"><i></i><b id="clock">2:41</b></span><p>What makes you think this one will sell here?</p></div>
+        <div class="half you"><img src="assets/img/rep.jpg" alt=""><span class="kw"><span class="ms f">check_circle</span>Margin per case <em>2/5</em></span></div>
+        <div class="ctl"><span><span class="ms f">mic</span></span><span><span class="ms f">videocam</span></span><span class="end"><span class="ms f">stop</span></span><span><span class="ms f">volume_up</span></span><span><span class="ms f">closed_caption</span></span></div>
+      </div>
+      <!-- analysing -->
+      <div class="scr" id="pAn">
+        <div class="an-av"><i></i><i></i><img src="assets/img/coach.jpg" alt=""></div>
+        <div class="crd"><div class="dur"><b>Duration</b><span><em id="durN">0:00</em> / 3:00</span></div><div class="ln1"><i id="durB"></i></div></div>
+        <div class="crd"><small class="g">What went well</small><div class="it ok"><span class="ms f">check_circle</span>You opened with his margin, not the product.</div><div class="it ok"><span class="ms f">check_circle</span>Your pace made you easy to follow.</div><small class="a">Needs improvement</small><div class="it up"><span class="ms">arrow_upward</span>You missed one keyword: Launch scheme.</div></div>
+        <div class="ft"><span class="bt" id="btAn">Analysing…</span></div>
+      </div>
+      <!-- report -->
+      <div class="scr" id="pRep">
+        <div class="hd"><span class="bk"><span class="ms">arrow_back</span></span><b>Your result</b><span class="bk r"><span class="ms">ios_share</span></span></div>
+        <div class="vp"><div class="roll" id="repRoll">
+          <div class="res"><h3>Strong performance!</h3><div class="stars"><span class="ms f">star</span><span class="ms f">star</span><span class="ms f">star</span></div>
+            <svg class="gauge" viewBox="0 0 240 130" aria-hidden="true"><path d="M22 118 A98 98 0 0 1 218 118" fill="none" stroke="#FCEFC9" stroke-width="30"/><path id="gArc" d="M22 118 A98 98 0 0 1 218 118" fill="none" stroke="#F3BE36" stroke-width="30" pathLength="100" stroke-dasharray="0 100"/></svg>
+            <b class="num" id="score">0</b><small>Max : 120</small></div>
+          <div class="crd fb"><div class="row"><img class="av" src="assets/img/coach.jpg" alt=""><b class="o">Coach Meera</b><span class="pz"><span class="ms f">volume_up</span></span></div>
+            <small class="g">What went well</small><div class="it ok"><span class="ms f">check_circle</span>You opened with his margin, not the product.</div><div class="it ok"><span class="ms f">check_circle</span>You offered a swap instead of asking for space.</div>
+            <small class="a">Needs improvement</small><div class="it up"><span class="ms">arrow_upward</span>You missed one keyword: Launch scheme.</div><div class="it up"><span class="ms">arrow_upward</span>Close with one clear ask. Name the two cases.</div></div>
+          <div class="crd pf"><b class="hh">Your Performance</b><div class="pr"><span>Performance feedback</span><b>17<em>/20</em></b><i><u style="--v:85%"></u></i></div><div class="pr mid"><span>Keyword match</span><b>14<em>/20</em></b><i><u style="--v:70%"></u></i></div><div class="pr"><span>Speech rate</span><b>17<em>/20</em></b><i><u style="--v:85%"></u></i></div><div class="pr mid"><span>Clarity</span><b>13<em>/20</em></b><i><u style="--v:65%"></u></i></div><div class="pr"><span>Energy</span><b>16<em>/20</em></b><i><u style="--v:80%"></u></i></div><div class="pr"><span>Duration</span><b>17<em>/20</em></b><i><u style="--v:85%"></u></i></div></div>
+        </div></div>
+        <div class="ft"><span class="bt">Submit</span></div>
+      </div>
+      <div class="sb" id="sbA"><span>9:41</span><span><span class="ms f">signal_cellular_alt</span><span class="ms f">wifi</span><span class="ms f">battery_full</span></span></div><i class="isl"></i><i class="dot" id="tapDot"></i>
+    </div></div></div></div>
+  </div>
+
+  <!-- coach message -->
+  <div class="shot s4">
+    <p class="t-md" id="m0"><span>Roleplay is no longer just about putting your people in a situation.</span></p>
+    <div class="trio">
+      <div class="tri"><div class="pic p1"><img src="assets/img/coach.jpg" alt=""><span>“Open with what he earns.”</span></div><h3>Prepare</h3><p>them to handle it</p></div>
+      <div class="tri"><div class="pic p2"><span class="q">What if he has no shelf space?</span><span class="a">Offer to swap his slowest item and compare sales.</span></div><h3>Coach</h3><p>them through it</p></div>
+      <div class="tri"><div class="pic p3"><svg viewBox="0 0 240 130" aria-hidden="true"><path d="M22 118 A98 98 0 0 1 218 118" fill="none" stroke="#FCEFC9" stroke-width="30"/><path id="gArc2" d="M22 118 A98 98 0 0 1 218 118" fill="none" stroke="#F3BE36" stroke-width="30" pathLength="100" stroke-dasharray="0 100"/></svg><b id="score2">0</b></div><h3>Improve</h3><p>after every interaction</p></div>
+    </div>
+  </div>
+
+  <!-- video-based interaction -->
+  <div class="shot duo s5">
+    <div class="left"><div class="ttl" id="ttlB"><p class="t-sm">The second gift</p><h2 class="t-xl">Video that waits for an answer</h2></div>
+    <ol class="rail" id="railB">
+      <li><b>The scene plays</b><span>A real customer moment, up close</span></li>
+      <li><b>It freezes</b><span>Right at the moment that matters</span></li>
+      <li><b>Your rep speaks</b><span>Out loud, into the microphone</span></li>
+      <li><b>The right answer moves it on</b><span>Miss it, and they try again</span></li>
+    </ol></div>
+    <div class="fit"><div class="pw"><div class="phone" id="phoneB"><div class="screen v">
+      <div class="vid"><video id="clip" muted playsinline preload="auto" poster="assets/img/showroom.jpg" src="assets/video/showroom.mp4"></video><i class="shade2" id="shade2"></i><i class="scan" id="scan"></i>
+        <div class="trk"><i id="trkB"></i><span id="mk1" style="left:42%"><span class="ms f">mic</span></span><span style="left:82%"><span class="ms f">mic</span></span></div>
+        <span class="prm" id="prm">Listen closely</span>
+        <span class="frz" id="frz"><i></i><i></i></span>
+        <div class="turn" id="turn">
+          <span class="rate" id="rate"><span class="ms f">check_circle</span>Perfect Take <em>100%</em></span>
+          <div class="clap"><i class="stick"></i><div><span>SCENE <b>1/2</b></span><span>TAKE <b id="take">1/3</b></span></div></div>
+          <div class="fold" id="sitF"><div class="note"><small>SITUATION</small><p id="sit">He says he’s looking for an SUV for his family. Ask about his needs.</p></div></div>
+          <div class="dlg" id="dlg"><small><span class="ms f">record_voice_over</span>YOUR DIALOGUE</small><p id="line">Great choice! How many people usually travel with you?</p><em id="heard"></em></div>
+          <div class="fold" id="ctaF"><span class="bt pill" id="btSpeak"><span class="ms f">mic</span>Speak Now</span></div>
+        </div>
+        <div class="mc" id="mc"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle id="ringF" cx="50" cy="50" r="46" pathLength="100" stroke-dasharray="0 100"/></svg><span class="mic"><span class="ms f" id="mcI">mic</span><span class="eq"><i></i><i></i><i></i><i></i></span></span><small id="mcS">Listening…</small></div>
+        <div class="pops" id="pops"></div>
+      </div>
+      <div class="lab"><span class="bk"><span class="ms">arrow_back</span></span><div><i class="d"></i><i class="d"></i><i class="n"></i><i></i></div><span class="bk"><span class="ms f">volume_up</span></span></div>
+      <div class="sb"><span>9:41</span><span><span class="ms f">signal_cellular_alt</span><span class="ms f">wifi</span><span class="ms f">battery_full</span></span></div><i class="isl"></i><i class="dot" id="tapDotB"></i>
+    </div></div></div></div>
+  </div>
+
+  <!-- video message -->
+  <div class="shot s6">
+    <h2 class="flip"><span class="wa" id="wa">From watching</span><span class="wb" id="wb">to responding<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></h2>
+    <p class="t-md" id="m6">Learning becomes an active experience, not a passive one.</p>
+    <ul class="vals"><li><span class="ms f">bolt</span>Situational judgement, in real time</li><li><span class="ms f">record_voice_over</span>Stronger verbal articulation</li><li><span class="ms f">task_alt</span>Learning applied, not just consumed</li></ul>
+  </div>
+
+  <!-- coming next -->
+  <div class="shot s7">
+    <div class="pair"><img id="pr1" src="assets/img/ui-coach.webp" alt="" width="414" height="848"><img id="pr2" src="assets/img/ui-video.webp" alt="" width="414" height="848"></div>
+    <div class="s7-t"><h2 class="t-xl">Two new ways to practise</h2><p class="t-md">Coming next from Master-O</p></div>
+  </div>
+
+  <p class="cc" id="cc" aria-live="off"><span></span></p>
+ </div>
+
+ <div class="bar" id="bar">
+  <button class="round" id="pp" aria-label="Pause"><span class="ms f">pause</span></button>
+  <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Film position" aria-valuemin="0" aria-valuemax="89" aria-valuenow="0"><i class="tr"><i id="fill"></i></i><i class="mk" style="left:56.8%"></i><span class="ch" style="left:0">AI Coach</span><span class="ch" style="left:57.4%">Video-based interaction</span></div>
+  <button class="round" id="ccb" aria-pressed="true" aria-label="Captions"><span class="ms f">closed_caption</span></button>
+  <button class="skip" id="skip">Skip <span class="ms f">skip_next</span></button>
+ </div>
+</section>
+
+<!-- 4. Closing -->
+<section id="end" class="view" hidden aria-label="Merry Christmas">
+  <div class="end-in">
+    <h2><span>Merry Christmas</span> <span>from Team Master-O!</span></h2>
+    <p class="wish">Here’s to a smarter, more skilled 2027!</p>
+    <img class="end-logo" src="assets/img/master-o-white.png" alt="Master-O" width="640" height="167">
+    <p class="foot">Making every learning moment count.</p>
+    <p class="again"><button class="ghost" id="refilm"><span class="ms f">replay</span>Watch the film again</button><button class="ghost" id="regift"><span class="ms f">replay</span>Open the gift again</button></p>
+  </div>
+</section>
+
+<div class="flash" aria-hidden="true"></div>
+<noscript><p class="nojs">Merry Christmas from Team Master-O! Please turn on JavaScript to unwrap your gift.</p></noscript>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
